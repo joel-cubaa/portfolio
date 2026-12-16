@@ -1,8 +1,7 @@
 /* =========================================
    1. Minimalist Analog Clock
-   Matches the borderless tick face + cyan second hand.
    CLOCK_MODE options:
-     'smooth'    -> real-time clock with fluid sweeping second hand (default)
+     'smooth'    -> real-time clock with fluid sweeping second hand
      'countdown' -> smooth counter-clockwise sweep counting down each minute
      'tick'      -> crisp 1-second mechanical step
    ========================================= */
@@ -17,7 +16,6 @@ const CLOCK_MODE = 'smooth';
 
   if (!ticksGroup) return;
 
-  // Build 60 markers: cardinal dashes, hour dashes, and subtle minute dots
   for (let i = 0; i < 60; i++) {
     const angle = i * 6;
     const isCardinal = i % 15 === 0;
@@ -86,7 +84,7 @@ const CLOCK_MODE = 'smooth';
 
   if (!slides.length) return;
 
-  const SLIDE_DURATION = 6500; // ms per slide
+  const SLIDE_DURATION = 6500;
   let current = 0;
   let startTime = performance.now();
 
@@ -124,6 +122,7 @@ const CLOCK_MODE = 'smooth';
 (function initProjectFilters() {
   const buttons = document.querySelectorAll('.filter-btn');
   const cards = document.querySelectorAll('.project-card');
+  if (!buttons.length) return;
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -138,4 +137,269 @@ const CLOCK_MODE = 'smooth';
       });
     });
   });
+})();
+
+/* =========================================
+   4. Contact Form Handler
+   If you add a Formspree action URL to <form id="contact-form">,
+   the browser submits normally. Without one, this opens a pre-filled email.
+   ========================================= */
+(function initContactForm() {
+  const form = document.getElementById('contact-form');
+  const statusEl = document.getElementById('form-status');
+  if (!form) return;
+
+  form.addEventListener('submit', (e) => {
+    if (form.getAttribute('action')) return; // Allow Formspree / backend POST
+
+    e.preventDefault();
+    const first = form.first_name.value.trim();
+    const last = form.last_name.value.trim();
+    const email = form.email.value.trim();
+    const subject = form.subject.value.trim() || `Portfolio Inquiry from ${first} ${last}`;
+    const message = form.message.value.trim();
+    const targetEmail = form.dataset.fallbackEmail || 'hello@example.com';
+
+    const body = `From: ${first} ${last} (${email})\n\n${message}`;
+    const mailto = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailto;
+    if (statusEl) {
+      statusEl.textContent = 'Opening your email app with your message pre-filled.';
+    }
+  });
+})();
+
+/* =========================================
+   5. Field Notes Galleries & Lightbox
+   Add your own photos by setting src: 'assets/field-notes/photo-01.jpg'
+   on any cover or frame below.
+   ========================================= */
+const FIELD_NOTES_GALLERIES = [
+  {
+    id: 'urban-light',
+    title: 'Urban Light & Facades',
+    location: 'City · 2026',
+    camera: '35mm Film / 50mm',
+    cover: '', // e.g. 'assets/field-notes/urban-01.jpg'
+    frames: [
+      {
+        src: '',
+        note: 'Late afternoon shadow geometry across precast concrete louvers.',
+        gear: 'Camera Model · 50mm · Portra 400'
+      },
+      {
+        src: '',
+        note: 'Corner threshold study at dusk.',
+        gear: 'Camera Model · 35mm · HP5 Plus'
+      },
+      {
+        src: '',
+        note: 'Vertical circulation and steel stair detailing.',
+        gear: 'Camera Model · 50mm · Portra 400'
+      }
+    ]
+  },
+  {
+    id: 'timber-stone',
+    title: 'Timber, Stone & Civic Ground',
+    location: 'Location · 2025',
+    camera: 'Digital / 35mm',
+    cover: '',
+    frames: [
+      {
+        src: '',
+        note: 'Joinery and daylight filtering through an interior courtyard.',
+        gear: 'Camera Model · 35mm f/2 · ISO 200'
+      },
+      {
+        src: '',
+        note: 'Weathered masonry plinth along the public promenade.',
+        gear: 'Camera Model · 35mm f/2 · ISO 400'
+      }
+    ]
+  },
+  {
+    id: 'coastal-edges',
+    title: 'Coastal Edges & Infrastructure',
+    location: 'Location · 2025',
+    camera: 'Medium Format',
+    cover: '',
+    frames: [
+      {
+        src: '',
+        note: 'Sea wall horizon line under overcast morning fog.',
+        gear: 'Camera Model · 80mm · Gold 200'
+      },
+      {
+        src: '',
+        note: 'Industrial piers and tidal concrete pilings.',
+        gear: 'Camera Model · 80mm · Gold 200'
+      }
+    ]
+  },
+  {
+    id: 'transit-spaces',
+    title: 'Transit & Thresholds',
+    location: 'Location · 2024',
+    camera: '35mm Film / 28mm',
+    cover: '',
+    frames: [
+      {
+        src: '',
+        note: 'Vaulted station canopy and morning commuter light.',
+        gear: 'Camera Model · 28mm · Tri-X 400'
+      },
+      {
+        src: '',
+        note: 'Escalator truss framing the street entrance.',
+        gear: 'Camera Model · 28mm · Tri-X 400'
+      }
+    ]
+  },
+  {
+    id: 'interiors-material',
+    title: 'Quiet Interiors',
+    location: 'Location · 2024',
+    camera: 'Digital / 40mm',
+    cover: '',
+    frames: [
+      {
+        src: '',
+        note: 'Plaster wall texture catching indirect clerestory light.',
+        gear: 'Camera Model · 40mm · ISO 100'
+      },
+      {
+        src: '',
+        note: 'Timber reading table and window mullion rhythm.',
+        gear: 'Camera Model · 40mm · ISO 250'
+      }
+    ]
+  },
+  {
+    id: 'vernacular-studies',
+    title: 'Vernacular Studies',
+    location: 'Location · 2023',
+    camera: '35mm Film',
+    cover: '',
+    frames: [
+      {
+        src: '',
+        note: 'Roof pitch and corrugated metal patina in rural landscape.',
+        gear: 'Camera Model · 50mm · Ektar 100'
+      },
+      {
+        src: '',
+        note: 'Shaded porch proportions and slatted screens.',
+        gear: 'Camera Model · 50mm · Ektar 100'
+      }
+    ]
+  }
+];
+
+(function initFieldNotes() {
+  const grid = document.getElementById('galleries');
+  const lightbox = document.getElementById('gallery-lightbox');
+  if (!grid || !lightbox) return;
+
+  const titleEl = document.getElementById('lightbox-series-title');
+  const counterEl = document.getElementById('lightbox-counter');
+  const mediaEl = document.getElementById('lightbox-media');
+  const noteEl = document.getElementById('lightbox-note');
+  const gearEl = document.getElementById('lightbox-gear');
+  const closeBtn = document.getElementById('lightbox-close');
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+
+  let activeGallery = null;
+  let activeFrameIndex = 0;
+
+  // Render gallery cards
+  FIELD_NOTES_GALLERIES.forEach((gallery) => {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'gallery-tile';
+    tile.dataset.galleryId = gallery.id;
+
+    const coverContent = gallery.cover
+      ? `<img src="${gallery.cover}" alt="${gallery.title}">`
+      : `<span class="placeholder-tag">4 : 3 SERIES COVER</span>`;
+
+    tile.innerHTML = `
+      <div class="gallery-cover">
+        ${coverContent}
+        <div class="gallery-cover-overlay">
+          <span>View Series</span>
+          <span>${gallery.frames.length} Frames</span>
+        </div>
+      </div>
+      <div class="gallery-tile-meta">
+        <span class="gallery-tile-title">${gallery.title}</span>
+        <span class="gallery-tile-count">${String(gallery.frames.length).padStart(2, '0')}</span>
+      </div>
+      <p class="gallery-tile-sub">${gallery.location} · ${gallery.camera}</p>
+    `;
+
+    tile.addEventListener('click', () => openGallery(gallery.id, 0));
+    grid.appendChild(tile);
+  });
+
+  function renderFrame() {
+    if (!activeGallery) return;
+    const frame = activeGallery.frames[activeFrameIndex];
+    titleEl.textContent = activeGallery.title;
+    counterEl.textContent = `${activeFrameIndex + 1} / ${activeGallery.frames.length}`;
+    noteEl.textContent = frame.note;
+    gearEl.textContent = frame.gear;
+
+    mediaEl.innerHTML = frame.src
+      ? `<img src="${frame.src}" alt="${frame.note}">`
+      : `<span class="placeholder-tag">${activeGallery.title.toUpperCase()} — FRAME ${activeFrameIndex + 1}</span>`;
+  }
+
+  function openGallery(id, startIndex = 0) {
+    const found = FIELD_NOTES_GALLERIES.find((g) => g.id === id);
+    if (!found) return;
+    activeGallery = found;
+    activeFrameIndex = startIndex;
+    renderFrame();
+    lightbox.hidden = false;
+    document.body.classList.add('no-scroll');
+    history.replaceState(null, '', `#/${id}`);
+  }
+
+  function closeGallery() {
+    lightbox.hidden = true;
+    document.body.classList.remove('no-scroll');
+    activeGallery = null;
+    history.replaceState(null, '', window.location.pathname);
+  }
+
+  function stepFrame(delta) {
+    if (!activeGallery) return;
+    const len = activeGallery.frames.length;
+    activeFrameIndex = (activeFrameIndex + delta + len) % len;
+    renderFrame();
+  }
+
+  closeBtn.addEventListener('click', closeGallery);
+  prevBtn.addEventListener('click', () => stepFrame(-1));
+  nextBtn.addEventListener('click', () => stepFrame(1));
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeGallery();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') closeGallery();
+    if (e.key === 'ArrowRight') stepFrame(1);
+    if (e.key === 'ArrowLeft') stepFrame(-1);
+  });
+
+  // Open a series directly if visited via hash link (e.g., field-notes.html#/urban-light)
+  const hashMatch = window.location.hash.replace(/^#\/?/, '');
+  if (hashMatch && FIELD_NOTES_GALLERIES.some((g) => g.id === hashMatch)) {
+    openGallery(hashMatch, 0);
+  }
 })();
