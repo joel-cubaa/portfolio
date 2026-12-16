@@ -1,4 +1,63 @@
 /* =========================================
+0. Light / Dark Theme Toggle (Auto + Manual Override)
+   ========================================= */
+function initThemeToggle() {
+  const toggleBtn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
+
+  function readSavedTheme() {
+    try {
+      const value = localStorage.getItem('theme');
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveTheme(theme) {
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (e) {}
+  }
+
+  function applyTheme(theme, persist = false) {
+    root.setAttribute('data-theme', theme);
+    if (persist) {
+      saveTheme(theme);
+    }
+
+    if (toggleBtn) {
+      const isLight = theme === 'light';
+      toggleBtn.textContent = isLight ? 'Dark' : 'Light';
+      toggleBtn.setAttribute('aria-pressed', String(isLight));
+      toggleBtn.setAttribute(
+        'aria-label',
+        isLight ? 'Switch to dark mode' : 'Switch to light mode'
+      );
+    }
+  }
+
+  const savedTheme = readSavedTheme();
+  const initialTheme = savedTheme || (mediaQuery.matches ? 'light' : 'dark');
+  applyTheme(initialTheme, false);
+
+  // Follow live OS/browser theme changes unless user manually chose one
+  mediaQuery.addEventListener('change', (e) => {
+    if (!readSavedTheme()) {
+      applyTheme(e.matches ? 'light' : 'dark', false);
+    }
+  });
+
+  if (!toggleBtn) return;
+
+  toggleBtn.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    applyTheme(current === 'light' ? 'dark' : 'light', true);
+  });
+}
+
+/* =========================================
 1. Minimalist Analog Clock
    CLOCK_MODE options:
      'smooth'    -> real-time clock with fluid sweeping second hand
@@ -16,7 +75,10 @@ function initMinimalClock() {
 
   if (!ticksGroup || !hourHand || !minuteHand || !secondHand) return;
 
-  ticksGroup.innerHTML = '';
+  // SVG-safe clearing of any existing ticks
+  while (ticksGroup.firstChild) {
+    ticksGroup.removeChild(ticksGroup.firstChild);
+  }
 
   for (let i = 0; i < 60; i++) {
     const angle = i * 6;
@@ -29,6 +91,7 @@ function initMinimalClock() {
       line.setAttribute('y1', isCardinal ? '4.5' : '5.5');
       line.setAttribute('x2', '50');
       line.setAttribute('y2', isCardinal ? '10.5' : '9.8');
+      line.setAttribute('class', isCardinal ? 'clock-tick-cardinal' : 'clock-tick-hour');
       line.setAttribute('stroke', isCardinal ? '#eef1f4' : '#c6cfd7');
       line.setAttribute('stroke-width', isCardinal ? '1.6' : '1.25');
       line.setAttribute('stroke-linecap', 'round');
@@ -39,13 +102,14 @@ function initMinimalClock() {
       dot.setAttribute('cx', '50');
       dot.setAttribute('cy', '7.2');
       dot.setAttribute('r', '0.75');
+      dot.setAttribute('class', 'clock-tick-dot');
       dot.setAttribute('fill', '#525c66');
       dot.setAttribute('transform', `rotate(${angle} 50 50)`);
       ticksGroup.appendChild(dot);
     }
   }
 
-  // Clear any CSS transform conflicts so endpoint updates render cleanly
+  // Clear transform attributes/styles so coordinate updates render cleanly
   [hourHand, minuteHand, secondHand].forEach((hand) => {
     hand.removeAttribute('transform');
     hand.style.transform = 'none';
@@ -445,15 +509,26 @@ function initContactForm() {
 }
 
 /* =========================================
-Initialize All Modules When DOM Is Ready
+Initialize All Modules Safely
    ========================================= */
 function initSite() {
-  initMinimalClock();
-  initHeroSlideshow();
-  initProjectFilters();
-  initFieldNotesTabs();
-  initFieldNotes();
-  initContactForm();
+  const modules = [
+    initThemeToggle,
+    initMinimalClock,
+    initHeroSlideshow,
+    initProjectFilters,
+    initFieldNotesTabs,
+    initFieldNotes,
+    initContactForm
+  ];
+
+  modules.forEach((fn) => {
+    try {
+      fn();
+    } catch (err) {
+      console.error(`Error in ${fn.name}:`, err);
+    }
+  });
 }
 
 if (document.readyState === 'loading') {
