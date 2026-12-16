@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Joel Cuba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="brand">JOEL CUBA</a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="projects.html" target="_blank" rel="noopener">Projects</a>
+      <a href="field-notes.html">Field Notes</a>
+      <a href="about.html" class="is-active">About</a>
+      <a href="index.html#press">Press</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="header-clock" title="Local Time" aria-label="Analog clock">
+      <svg id="minimal-clock" viewBox="0 0 100 100" role="img" aria-hidden="true">
+        <g id="clock-ticks"></g>
+        <line id="clock-hour" x1="50" y1="50" x2="50" y2="27" />
+        <line id="clock-minute" x1="50" y1="50" x2="50" y2="17" />
+        <line id="clock-second" x1="50" y1="50" x2="50" y2="13" />
+        <circle class="clock-pivot" cx="50" cy="50" r="2.1" />
+      </svg>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+
+    <!-- Bio Intro + Section Jump Links -->
+    <section class="section split-section">
+      <div class="section-col-label">
+        <span class="section-label">ABOUT</span>
+        <nav class="about-jump-links" aria-label="About sections">
+          <a href="#education">Education</a>
+          <a href="#professional">Professional</a>
+          <a href="#recognitions">Recognitions</a>
+        </nav>
+      </div>
+
+      <div class="section-col-body">
+        <h1 class="about-name">JOEL CUBA</h1>
+        <p class="lead-text">
+          Joel Cuba is an architectural designer working across housing, civic infrastructure, and adaptive reuse.
+        </p>
+        <p class="body-text">
+          Replace this bio with your academic background, design focus, and notable honors. Keep it to two or three crisp paragraphs so visitors can scan directly into your CV below.
+        </p>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section">
+      <div class="cv-section-header">
+        <span class="section-label">EDUCATION</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="editorial-table cv-table">
+          <thead>
+            <tr>
+              <th>Date &amp; Place</th>
+              <th>Institution &amp; Role</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-meta" data-label="Date &amp; Place">
+                <span class="cell-year">2026</span>
+                <span>City, State</span>
+              </td>
+              <td class="cell-primary" data-label="Institution &amp; Role">
+                <strong>University Name</strong>
+                <span class="cell-sub">Degree Program · Distinction</span>
+              </td>
+              <td class="cell-detail" data-label="Detail">
+                Brief summary of thesis focus, studio honors, scholarships, or research publications.
+              </td>
+            </tr>
+            <tr>
+              <td class="cell-meta" data-label="Date &amp; Place">
+                <span class="cell-year">2023</span>
+                <span>City, State</span>
+              </td>
+              <td class="cell-primary" data-label="Institution &amp; Role">
+                <strong>Previous Institution</strong>
+                <span class="cell-sub">Undergraduate Degree</span>
+              </td>
+              <td class="cell-detail" data-label="Detail">
+                Summary of capstone work, advisors, or graduation distinction.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Professional -->
+    <section id="professional" class="section">
+      <div class="cv-section-header">
+        <span class="section-label">PROFESSIONAL</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="editorial-table cv-table">
+          <thead>
+            <tr>
+              <th>Date &amp; Place</th>
+              <th>Institution &amp; Role</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-meta" data-label="Date &amp; Place">
+                <span class="cell-year">Summer 2026</span>
+                <span>City, State</span>
+              </td>
+              <td class="cell-primary" data-label="Institution &amp; Role">
+                <strong>Firm or Studio Name</strong>
+                <span class="cell-sub">Architectural Designer / Intern</span>
+              </td>
+              <td class="cell-detail" data-label="Detail">
+                Describe key project phases, deliverables (drawings, models, renderings), and team collaboration.
+              </td>
+            </tr>
+            <tr>
+              <td class="cell-meta" data-label="Date &amp; Place">
+                <span class="cell-year">2024 – 2025</span>
+                <span>City, State</span>
+              </td>
+              <td class="cell-primary" data-label="Institution &amp; Role">
+                <strong>Previous Firm Name</strong>
+                <span class="cell-sub">Design Intern</span>
+              </td>
+              <td class="cell-detail" data-label="Detail">
+                Highlight schematic design studies, physical modeling, facade development, or competition entries.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Recognitions / Awards -->
+    <section id="recognitions" class="section">
+      <div class="cv-section-header">
+        <span class="section-label">RECOGNITIONS</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="editorial-table awards-table">
+          <thead>
+            <tr>
+              <th>Year / Status</th>
+              <th>Organisation</th>
+              <th>Award</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-year" data-label="Year / Status">2026 · Winner</td>
+              <td class="cell-primary" data-label="Organisation">Organisation Name</td>
+              <td class="cell-detail" data-label="Award">Award or Scholarship Title</td>
+            </tr>
+            <tr>
+              <td class="cell-year" data-label="Year / Status">2025 · Finalist</td>
+              <td class="cell-primary" data-label="Organisation">Competition / Institution</td>
+              <td class="cell-detail" data-label="Award">Prize Category · Project Name</td>
+            </tr>
+            <tr>
+              <td class="cell-year" data-label="Year / Status">2024 · Honoree</td>
+              <td class="cell-primary" data-label="Organisation">Publication / School</td>
+              <td class="cell-detail" data-label="Award">Distinction or Dean's List</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <p class="brand">JOEL CUBA</p>
+      <p class="copyright">Copyright &copy; 2026 Joel Cuba</p>
+    </div>
+
+    <div class="footer-col">
+      <span class="footer-heading">Pages</span>
+      <a href="index.html">Home</a>
+      <a href="projects.html" target="_blank" rel="noopener">Projects</a>
+      <a href="field-notes.html">Field Notes</a>
+      <a href="about.html">About</a>
+      <a href="index.html#press">Press</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+
+    <div class="footer-col">
+      <span class="footer-heading">Contact</span>
+      <a href="mailto:hello@example.com">Email</a>
+      <a href="https://www.linkedin.com/in/joelcuba" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/@jmcuba1" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
