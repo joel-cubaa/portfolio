@@ -120,7 +120,7 @@ const CLOCK_MODE = 'smooth';
    3. Project Category Filter
    ========================================= */
 (function initProjectFilters() {
-  const buttons = document.querySelectorAll('.filter-btn');
+  const buttons = document.querySelectorAll('[data-filter]');
   const cards = document.querySelectorAll('.project-card');
   if (!buttons.length) return;
 
@@ -140,33 +140,29 @@ const CLOCK_MODE = 'smooth';
 })();
 
 /* =========================================
-   4. Contact Form Handler
-   If you add a Formspree action URL to <form id="contact-form">,
-   the browser submits normally. Without one, this opens a pre-filled email.
+   4. Field Notes Tabs (All / Galleries / Motion)
    ========================================= */
-(function initContactForm() {
-  const form = document.getElementById('contact-form');
-  const statusEl = document.getElementById('form-status');
-  if (!form) return;
+(function initFieldNotesTabs() {
+  const tabs = document.querySelectorAll('[data-fn-tab]');
+  const panels = document.querySelectorAll('[data-fn-panel]');
+  if (!tabs.length || !panels.length) return;
 
-  form.addEventListener('submit', (e) => {
-    if (form.getAttribute('action')) return; // Allow Formspree / backend POST
+  function setActiveTab(selected) {
+    tabs.forEach((tab) => {
+      const isMatch = tab.dataset.fnTab === selected;
+      tab.classList.toggle('is-active', isMatch);
+      tab.setAttribute('aria-selected', String(isMatch));
+    });
 
-    e.preventDefault();
-    const first = form.first_name.value.trim();
-    const last = form.last_name.value.trim();
-    const email = form.email.value.trim();
-    const subject = form.subject.value.trim() || `Portfolio Inquiry from ${first} ${last}`;
-    const message = form.message.value.trim();
-    const targetEmail = form.dataset.fallbackEmail || 'hello@example.com';
+    panels.forEach((panel) => {
+      const show = selected === 'all' || panel.dataset.fnPanel === selected;
+      panel.classList.toggle('is-hidden', !show);
+      panel.classList.toggle('is-solo', selected !== 'all' && show);
+    });
+  }
 
-    const body = `From: ${first} ${last} (${email})\n\n${message}`;
-    const mailto = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    window.location.href = mailto;
-    if (statusEl) {
-      statusEl.textContent = 'Opening your email app with your message pre-filled.';
-    }
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => setActiveTab(tab.dataset.fnTab));
   });
 })();
 
@@ -181,7 +177,7 @@ const FIELD_NOTES_GALLERIES = [
     title: 'Urban Light & Facades',
     location: 'City · 2026',
     camera: '35mm Film / 50mm',
-    cover: '', // e.g. 'assets/field-notes/urban-01.jpg'
+    cover: '',
     frames: [
       {
         src: '',
@@ -314,7 +310,6 @@ const FIELD_NOTES_GALLERIES = [
   let activeGallery = null;
   let activeFrameIndex = 0;
 
-  // Render gallery cards
   FIELD_NOTES_GALLERIES.forEach((gallery) => {
     const tile = document.createElement('button');
     tile.type = 'button';
@@ -365,14 +360,12 @@ const FIELD_NOTES_GALLERIES = [
     renderFrame();
     lightbox.hidden = false;
     document.body.classList.add('no-scroll');
-    history.replaceState(null, '', `#/${id}`);
   }
 
   function closeGallery() {
     lightbox.hidden = true;
     document.body.classList.remove('no-scroll');
     activeGallery = null;
-    history.replaceState(null, '', window.location.pathname);
   }
 
   function stepFrame(delta) {
@@ -396,10 +389,33 @@ const FIELD_NOTES_GALLERIES = [
     if (e.key === 'ArrowRight') stepFrame(1);
     if (e.key === 'ArrowLeft') stepFrame(-1);
   });
+})();
 
-  // Open a series directly if visited via hash link (e.g., field-notes.html#/urban-light)
-  const hashMatch = window.location.hash.replace(/^#\/?/, '');
-  if (hashMatch && FIELD_NOTES_GALLERIES.some((g) => g.id === hashMatch)) {
-    openGallery(hashMatch, 0);
-  }
+/* =========================================
+   6. Contact Form Handler
+   ========================================= */
+(function initContactForm() {
+  const form = document.getElementById('contact-form');
+  const statusEl = document.getElementById('form-status');
+  if (!form) return;
+
+  form.addEventListener('submit', (e) => {
+    if (form.getAttribute('action')) return;
+
+    e.preventDefault();
+    const first = form.first_name.value.trim();
+    const last = form.last_name.value.trim();
+    const email = form.email.value.trim();
+    const subject = form.subject.value.trim() || `Portfolio Inquiry from ${first} ${last}`;
+    const message = form.message.value.trim();
+    const targetEmail = form.dataset.fallbackEmail || 'hello@example.com';
+
+    const body = `From: ${first} ${last} (${email})\n\n${message}`;
+    const mailto = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailto;
+    if (statusEl) {
+      statusEl.textContent = 'Opening your email app with your message pre-filled.';
+    }
+  });
 })();
