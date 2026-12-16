@@ -17,9 +17,8 @@
 
     <nav class="site-nav" aria-label="Primary">
       <a href="projects.html" target="_blank" rel="noopener">Projects</a>
-      <a href="field-notes.html">Field Notes</a>
       <a href="about.html" target="_blank" rel="noopener">About</a>
-      <a href="#press">Press</a>
+      <a href="#field-notes">Field Notes</a>
       <a href="#contact">Contact</a>
     </nav>
 
@@ -159,28 +158,86 @@
       </div>
     </section>
 
-    <!-- Press & Recognition -->
-    <section id="press" class="section split-section">
-      <div class="section-col-label">
-        <span class="section-label">PRESS &amp; AWARDS</span>
+    <!-- Field Notes (Replaced Press) -->
+    <section id="field-notes" class="section">
+      <div class="section-header field-notes-top">
+        <div>
+          <span class="section-label">FIELD NOTES</span>
+          <h2 class="section-subheading">Photography &amp; Motion</h2>
+          <p class="body-text field-notes-desc">
+            Travel photographs, light studies, and architectural short films documented across film, digital cameras, and video.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter field notes">
+          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-fn-tab="all">All</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-fn-tab="galleries">Galleries</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-fn-tab="motion">Motion / Film</button>
+        </div>
       </div>
-      <div class="section-col-body">
-        <ul class="press-list">
-          <li class="press-item">
-            <div class="press-text">
-              <span class="press-year">2026</span>
-              <p>Publication or award recognition summary goes here—highlighting project name, collaborators, and distinction.</p>
+
+      <!-- Galleries Panel -->
+      <div class="fn-panel" data-fn-panel="galleries">
+        <div class="fn-subbar">
+          <span class="fn-sublabel">PHOTOGRAPHY SERIES</span>
+          <span class="fn-subhint">Select any series to view frames</span>
+        </div>
+        <!-- Populated from FIELD_NOTES_GALLERIES in script.js -->
+        <div id="galleries" class="gallery-index-grid" aria-label="Photography galleries"></div>
+      </div>
+
+      <!-- Motion / Film Panel -->
+      <div class="fn-panel" data-fn-panel="motion">
+        <div class="fn-subbar">
+          <span class="fn-sublabel">MOTION / FILM</span>
+          <a href="https://www.youtube.com/@jmcuba1" target="_blank" rel="noopener" class="channel-link">
+            youtube.com/@jmcuba1 ↗
+          </a>
+        </div>
+
+        <div class="video-grid">
+          <!-- Soft City (Vimeo Embed) -->
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe
+                src="https://player.vimeo.com/video/1252053487?autopause=0&amp;player_id=0&amp;app_id=58479&amp;muted=1&amp;color=3b9ab2&amp;title=0&amp;byline=0&amp;portrait=0"
+                frameborder="0"
+                loading="lazy"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                title="Soft City - Final"
+                allowfullscreen>
+              </iframe>
             </div>
-            <a href="#" class="press-link" target="_blank" rel="noopener">Open article ↗</a>
-          </li>
-          <li class="press-item">
-            <div class="press-text">
-              <span class="press-year">2025</span>
-              <p>Exhibition, studio review, or competition feature description goes here.</p>
+            <div class="video-info">
+              <h3>Soft City</h3>
+              <p>Short Film (6 min) · 2026 · Shopping Mall Study</p>
             </div>
-            <a href="#" class="press-link" target="_blank" rel="noopener">Open article ↗</a>
-          </li>
-        </ul>
+          </article>
+
+          <!-- YouTube Architectural Travel Clip Placeholder -->
+          <article class="video-card">
+            <div class="video-frame">
+              <!--
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/VIDEO_ID_1"
+                title="Architectural Travel Clip 01"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+              -->
+              <a href="https://www.youtube.com/@jmcuba1" target="_blank" rel="noopener" class="video-placeholder">
+                <span class="placeholder-tag">16 : 9 YOUTUBE EMBED</span>
+                <span class="placeholder-sub">Watch on @jmcuba1 ↗</span>
+              </a>
+            </div>
+            <div class="video-info">
+              <h3>Location / Film Title</h3>
+              <p>City, Country · Year · Camera / Lens</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -202,11 +259,6 @@
           If you have a question about my work, want to discuss a collaboration, or just want to reach out, please feel free to fill out the form below.
         </p>
 
-        <!--
-          To receive submissions directly without opening the visitor's email app,
-          replace data-fallback-email with your address OR add a Formspree URL in action=""
-          (e.g., action="https://formspree.io/f/yourcode" method="POST").
-        -->
         <form id="contact-form" class="contact-form" data-fallback-email="hello@example.com">
           <fieldset class="form-fieldset">
             <legend class="form-label">Name <span class="required-tag">(required)</span></legend>
@@ -247,6 +299,31 @@
 
   </main>
 
+  <!-- Series Lightbox Viewer -->
+  <div id="gallery-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-series-title" hidden>
+    <div class="lightbox-bar">
+      <div class="lightbox-title-group">
+        <span id="lightbox-counter" class="lightbox-counter">1 / 3</span>
+        <h2 id="lightbox-series-title">Series Title</h2>
+      </div>
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close gallery">Close ✕</button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" id="lightbox-prev" class="lightbox-nav" aria-label="Previous photo">&lt;</button>
+
+      <figure class="lightbox-figure">
+        <div id="lightbox-media" class="lightbox-media"></div>
+        <figcaption class="lightbox-caption">
+          <p id="lightbox-note" class="lightbox-note"></p>
+          <span id="lightbox-gear" class="lightbox-gear"></span>
+        </figcaption>
+      </figure>
+
+      <button type="button" id="lightbox-next" class="lightbox-nav" aria-label="Next photo">&gt;</button>
+    </div>
+  </div>
+
   <!-- Minimalist Footer -->
   <footer class="site-footer">
     <div class="footer-brand">
@@ -258,9 +335,8 @@
       <span class="footer-heading">Pages</span>
       <a href="#top">Home</a>
       <a href="projects.html" target="_blank" rel="noopener">Projects</a>
-      <a href="field-notes.html">Field Notes</a>
       <a href="about.html" target="_blank" rel="noopener">About</a>
-      <a href="#press">Press</a>
+      <a href="#field-notes">Field Notes</a>
       <a href="#contact">Contact</a>
     </div>
 
