@@ -16,13 +16,13 @@
     <a href="#top" class="brand">JOEL CUBA</a>
 
     <nav class="site-nav" aria-label="Primary">
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
+      <a href="projects.html" target="_blank" rel="noopener">Projects</a>
+      <a href="field-notes.html">Field Notes</a>
+      <a href="about.html" target="_blank" rel="noopener">About</a>
       <a href="#press">Press</a>
       <a href="#contact">Contact</a>
     </nav>
 
-    <!-- Minimalist Analog Clock -->
     <div class="header-clock" title="Local Time" aria-label="Analog clock">
       <svg id="minimal-clock" viewBox="0 0 100 100" role="img" aria-hidden="true">
         <g id="clock-ticks"></g>
@@ -39,7 +39,6 @@
     <!-- Full-Bleed Hero Slideshow -->
     <section class="hero" aria-label="Featured work">
       <div class="hero-slides">
-        <!-- Replace background-image URLs with your own architectural renders -->
         <article class="slide is-active" style="--slide-bg: linear-gradient(135deg, #212830 0%, #14181c 100%);">
           <!-- <img src="assets/project-01.jpg" alt="Project One perspective"> -->
           <div class="slide-caption">
@@ -88,7 +87,7 @@
     <!-- Selected Projects Grid -->
     <section id="projects" class="section">
       <div class="section-header">
-        <span class="section-label">PROJECTS</span>
+        <span class="section-label">SELECTED PROJECTS</span>
         <div class="filter-bar" role="tablist" aria-label="Filter projects">
           <button type="button" class="filter-btn is-active" data-filter="all">All</button>
           <button type="button" class="filter-btn" data-filter="housing">Housing</button>
@@ -144,7 +143,7 @@
       </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About Summary -->
     <section id="about" class="section split-section">
       <div class="section-col-label">
         <span class="section-label">ABOUT</span>
@@ -156,6 +155,7 @@
         <p class="body-text">
           Replace this paragraph with your education, studio background, research interests, and professional experience. Keep the tone concise and editorial so the work leads the page.
         </p>
+        <a href="about.html" target="_blank" rel="noopener" class="inline-cta">View full CV ↗</a>
       </div>
     </section>
 
@@ -184,10 +184,71 @@
       </div>
     </section>
 
+    <!-- Contact Section -->
+    <section id="contact" class="section split-section">
+      <div class="section-col-label">
+        <span class="section-label">CONTACT</span>
+        <div class="contact-direct">
+          <p class="contact-direct-note">Direct</p>
+          <a href="mailto:hello@example.com">hello@example.com</a>
+          <a href="https://www.linkedin.com/in/joelcuba" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://www.youtube.com/@jmcuba1" target="_blank" rel="noopener">YouTube ↗</a>
+        </div>
+      </div>
+
+      <div class="section-col-body">
+        <p class="lead-text">I would love to hear from you.</p>
+        <p class="body-text contact-intro">
+          If you have a question about my work, want to discuss a collaboration, or just want to reach out, please feel free to fill out the form below.
+        </p>
+
+        <!--
+          To receive submissions directly without opening the visitor's email app,
+          replace data-fallback-email with your address OR add a Formspree URL in action=""
+          (e.g., action="https://formspree.io/f/yourcode" method="POST").
+        -->
+        <form id="contact-form" class="contact-form" data-fallback-email="hello@example.com">
+          <fieldset class="form-fieldset">
+            <legend class="form-label">Name <span class="required-tag">(required)</span></legend>
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="first-name" class="sub-label">First Name</label>
+                <input type="text" id="first-name" name="first_name" autocomplete="given-name" required>
+              </div>
+              <div class="form-field">
+                <label for="last-name" class="sub-label">Last Name</label>
+                <input type="text" id="last-name" name="last_name" autocomplete="family-name" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-field">
+            <label for="email" class="form-label">Email Address <span class="required-tag">(required)</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+
+          <div class="form-field">
+            <label for="subject" class="form-label">Subject</label>
+            <input type="text" id="subject" name="subject">
+          </div>
+
+          <div class="form-field">
+            <label for="message" class="form-label">Message <span class="required-tag">(required)</span></label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-submit">Submit</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
   </main>
 
   <!-- Minimalist Footer -->
-  <footer id="contact" class="site-footer">
+  <footer class="site-footer">
     <div class="footer-brand">
       <p class="brand">JOEL CUBA</p>
       <p class="copyright">Copyright &copy; 2026 Joel Cuba</p>
@@ -196,16 +257,18 @@
     <div class="footer-col">
       <span class="footer-heading">Pages</span>
       <a href="#top">Home</a>
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
+      <a href="projects.html" target="_blank" rel="noopener">Projects</a>
+      <a href="field-notes.html">Field Notes</a>
+      <a href="about.html" target="_blank" rel="noopener">About</a>
       <a href="#press">Press</a>
+      <a href="#contact">Contact</a>
     </div>
 
     <div class="footer-col">
       <span class="footer-heading">Contact</span>
       <a href="mailto:hello@example.com">Email</a>
-      <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/joelcuba" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/@jmcuba1" target="_blank" rel="noopener">YouTube</a>
     </div>
   </footer>
 
