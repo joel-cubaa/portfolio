@@ -1,5 +1,5 @@
 /* =========================================
-   1. Minimalist Analog Clock
+1. Minimalist Analog Clock
    CLOCK_MODE options:
      'smooth'    -> real-time clock with fluid sweeping second hand
      'countdown' -> smooth counter-clockwise sweep counting down each minute
@@ -7,14 +7,16 @@
    ========================================= */
 const CLOCK_MODE = 'smooth';
 
-(function initMinimalClock() {
+function initMinimalClock() {
   const svgNS = 'http://www.w3.org/2000/svg';
   const ticksGroup = document.getElementById('clock-ticks');
   const hourHand = document.getElementById('clock-hour');
   const minuteHand = document.getElementById('clock-minute');
   const secondHand = document.getElementById('clock-second');
 
-  if (!ticksGroup) return;
+  if (!ticksGroup || !hourHand || !minuteHand || !secondHand) return;
+
+  ticksGroup.innerHTML = '';
 
   for (let i = 0; i < 60; i++) {
     const angle = i * 6;
@@ -43,6 +45,20 @@ const CLOCK_MODE = 'smooth';
     }
   }
 
+  // Clear any CSS transform conflicts so endpoint updates render cleanly
+  [hourHand, minuteHand, secondHand].forEach((hand) => {
+    hand.removeAttribute('transform');
+    hand.style.transform = 'none';
+  });
+
+  function setHandPosition(hand, degrees, length) {
+    const radians = ((degrees - 90) * Math.PI) / 180;
+    const x2 = 50 + length * Math.cos(radians);
+    const y2 = 50 + length * Math.sin(radians);
+    hand.setAttribute('x2', x2.toFixed(2));
+    hand.setAttribute('y2', y2.toFixed(2));
+  }
+
   function updateClock() {
     const now = new Date();
     const ms = now.getMilliseconds();
@@ -61,20 +77,20 @@ const CLOCK_MODE = 'smooth';
       secDeg = smoothSec * 6;
     }
 
-    hourHand.setAttribute('transform', `rotate(${hr * 30} 50 50)`);
-    minuteHand.setAttribute('transform', `rotate(${min * 6} 50 50)`);
-    secondHand.setAttribute('transform', `rotate(${secDeg} 50 50)`);
+    setHandPosition(hourHand, hr * 30, 23);
+    setHandPosition(minuteHand, min * 6, 33);
+    setHandPosition(secondHand, secDeg, 37);
 
     requestAnimationFrame(updateClock);
   }
 
-  requestAnimationFrame(updateClock);
-})();
+  updateClock();
+}
 
 /* =========================================
-   2. Hero Slideshow with Live Progress
+2. Hero Slideshow with Live Progress
    ========================================= */
-(function initHeroSlideshow() {
+function initHeroSlideshow() {
   const slides = Array.from(document.querySelectorAll('.slide'));
   const percentEl = document.getElementById('slide-percent');
   const counterEl = document.getElementById('slide-counter');
@@ -92,7 +108,9 @@ const CLOCK_MODE = 'smooth';
     slides[current].classList.remove('is-active');
     current = (index + slides.length) % slides.length;
     slides[current].classList.add('is-active');
-    counterEl.textContent = `Slide ${current + 1} of ${slides.length}`;
+    if (counterEl) {
+      counterEl.textContent = `Slide ${current + 1} of ${slides.length}`;
+    }
     startTime = performance.now();
   }
 
@@ -100,8 +118,12 @@ const CLOCK_MODE = 'smooth';
     const elapsed = now - startTime;
     const progress = Math.min(elapsed / SLIDE_DURATION, 1);
 
-    progressBar.style.width = `${(progress * 100).toFixed(1)}%`;
-    percentEl.textContent = `${Math.round(progress * 100)}%`;
+    if (progressBar) {
+      progressBar.style.width = `${(progress * 100).toFixed(1)}%`;
+    }
+    if (percentEl) {
+      percentEl.textContent = `${Math.round(progress * 100)}%`;
+    }
 
     if (progress >= 1) {
       showSlide(current + 1);
@@ -112,14 +134,16 @@ const CLOCK_MODE = 'smooth';
   prevBtn?.addEventListener('click', () => showSlide(current - 1));
   nextBtn?.addEventListener('click', () => showSlide(current + 1));
 
-  counterEl.textContent = `Slide 1 of ${slides.length}`;
+  if (counterEl) {
+    counterEl.textContent = `Slide 1 of ${slides.length}`;
+  }
   requestAnimationFrame(tickProgress);
-})();
+}
 
 /* =========================================
-   3. Project Category Filter
+3. Project Category Filter
    ========================================= */
-(function initProjectFilters() {
+function initProjectFilters() {
   const buttons = document.querySelectorAll('[data-filter]');
   const cards = document.querySelectorAll('.project-card');
   if (!buttons.length) return;
@@ -137,12 +161,12 @@ const CLOCK_MODE = 'smooth';
       });
     });
   });
-})();
+}
 
 /* =========================================
-   4. Field Notes Tabs (All / Galleries / Motion)
+4. Field Notes Tabs (All / Galleries / Motion)
    ========================================= */
-(function initFieldNotesTabs() {
+function initFieldNotesTabs() {
   const tabs = document.querySelectorAll('[data-fn-tab]');
   const panels = document.querySelectorAll('[data-fn-panel]');
   if (!tabs.length || !panels.length) return;
@@ -164,10 +188,10 @@ const CLOCK_MODE = 'smooth';
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => setActiveTab(tab.dataset.fnTab));
   });
-})();
+}
 
 /* =========================================
-   5. Field Notes Galleries & Lightbox
+5. Field Notes Galleries & Lightbox
    Add your own photos by setting src: 'assets/field-notes/photo-01.jpg'
    on any cover or frame below.
    ========================================= */
@@ -293,7 +317,7 @@ const FIELD_NOTES_GALLERIES = [
   }
 ];
 
-(function initFieldNotes() {
+function initFieldNotes() {
   const grid = document.getElementById('galleries');
   const lightbox = document.getElementById('gallery-lightbox');
   if (!grid || !lightbox) return;
@@ -389,12 +413,12 @@ const FIELD_NOTES_GALLERIES = [
     if (e.key === 'ArrowRight') stepFrame(1);
     if (e.key === 'ArrowLeft') stepFrame(-1);
   });
-})();
+}
 
 /* =========================================
-   6. Contact Form Handler
+6. Contact Form Handler
    ========================================= */
-(function initContactForm() {
+function initContactForm() {
   const form = document.getElementById('contact-form');
   const statusEl = document.getElementById('form-status');
   if (!form) return;
@@ -418,4 +442,22 @@ const FIELD_NOTES_GALLERIES = [
       statusEl.textContent = 'Opening your email app with your message pre-filled.';
     }
   });
-})();
+}
+
+/* =========================================
+Initialize All Modules When DOM Is Ready
+   ========================================= */
+function initSite() {
+  initMinimalClock();
+  initHeroSlideshow();
+  initProjectFilters();
+  initFieldNotesTabs();
+  initFieldNotes();
+  initContactForm();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSite);
+} else {
+  initSite();
+}
