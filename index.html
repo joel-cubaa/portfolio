@@ -3,16 +3,212 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Joel Cuba</title>
+  <title>Joel Cuba — Architectural Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <!-- Fixed Navigation + Minimalist Corner Clock -->
   <header class="site-header">
-    <h1>Architectural Portfolio</h1>
-    <p>Work in Progress</p>
-  </header>    
+    <a href="#top" class="brand">JOEL CUBA</a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#press">Press</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Minimalist Analog Clock -->
+    <div class="header-clock" title="Local Time" aria-label="Analog clock">
+      <svg id="minimal-clock" viewBox="0 0 100 100" role="img" aria-hidden="true">
+        <g id="clock-ticks"></g>
+        <line id="clock-hour" x1="50" y1="50" x2="50" y2="27" />
+        <line id="clock-minute" x1="50" y1="50" x2="50" y2="17" />
+        <line id="clock-second" x1="50" y1="50" x2="50" y2="13" />
+        <circle class="clock-pivot" cx="50" cy="50" r="2.1" />
+      </svg>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Full-Bleed Hero Slideshow -->
+    <section class="hero" aria-label="Featured work">
+      <div class="hero-slides">
+        <!-- Replace background-image URLs with your own architectural renders -->
+        <article class="slide is-active" style="--slide-bg: linear-gradient(135deg, #212830 0%, #14181c 100%);">
+          <!-- <img src="assets/project-01.jpg" alt="Project One perspective"> -->
+          <div class="slide-caption">
+            <span class="caption-meta">01 / Housing · 2026</span>
+            <h1>Architectural Portfolio</h1>
+            <p>Work in Progress — Selected spatial studies, housing, and urban interventions.</p>
+          </div>
+        </article>
+
+        <article class="slide" style="--slide-bg: linear-gradient(135deg, #252c33 0%, #15191e 100%);">
+          <!-- <img src="assets/project-02.jpg" alt="Project Two perspective"> -->
+          <div class="slide-caption">
+            <span class="caption-meta">02 / Adaptive Reuse · 2025</span>
+            <h2>Timber &amp; Civic Ground</h2>
+            <p>Reimagining post-industrial infrastructure as shared public space.</p>
+          </div>
+        </article>
+
+        <article class="slide" style="--slide-bg: linear-gradient(135deg, #1d252b 0%, #12161a 100%);">
+          <!-- <img src="assets/project-03.jpg" alt="Project Three perspective"> -->
+          <div class="slide-caption">
+            <span class="caption-meta">03 / Urban Design · 2025</span>
+            <h2>Coastal Thresholds</h2>
+            <p>Resilient waterfront housing and ecological edge conditions.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="hero-controls">
+        <div class="hero-status">
+          <span id="slide-percent">0%</span>
+          <span class="divider">·</span>
+          <span id="slide-counter">Slide 1 of 3</span>
+        </div>
+        <div class="hero-progress-track">
+          <div id="hero-progress-bar" class="hero-progress-bar"></div>
+        </div>
+        <div class="hero-arrows">
+          <button type="button" id="prev-slide" aria-label="Previous slide">&lt;</button>
+          <span class="divider">·</span>
+          <button type="button" id="next-slide" aria-label="Next slide">&gt;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects Grid -->
+    <section id="projects" class="section">
+      <div class="section-header">
+        <span class="section-label">PROJECTS</span>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="housing">Housing</button>
+          <button type="button" class="filter-btn" data-filter="urban">Urban Design</button>
+          <button type="button" class="filter-btn" data-filter="reuse">Adaptive Reuse</button>
+        </div>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card" data-category="housing">
+          <div class="project-thumb">
+            <!-- <img src="assets/thumb-01.jpg" alt="Project Title 01"> -->
+            <span class="placeholder-tag">4 : 3 RENDER</span>
+          </div>
+          <div class="project-info">
+            <h3>Project Title One</h3>
+            <p>Housing · Location · 2026</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="reuse">
+          <div class="project-thumb">
+            <!-- <img src="assets/thumb-02.jpg" alt="Project Title 02"> -->
+            <span class="placeholder-tag">4 : 3 MODEL</span>
+          </div>
+          <div class="project-info">
+            <h3>Project Title Two</h3>
+            <p>Adaptive Reuse · Location · 2025</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="urban">
+          <div class="project-thumb">
+            <!-- <img src="assets/thumb-03.jpg" alt="Project Title 03"> -->
+            <span class="placeholder-tag">4 : 3 SECTION</span>
+          </div>
+          <div class="project-info">
+            <h3>Project Title Three</h3>
+            <p>Urban Design · Location · 2025</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="housing">
+          <div class="project-thumb">
+            <!-- <img src="assets/thumb-04.jpg" alt="Project Title 04"> -->
+            <span class="placeholder-tag">4 : 3 AXONOMETRIC</span>
+          </div>
+          <div class="project-info">
+            <h3>Project Title Four</h3>
+            <p>Housing · Location · 2024</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section split-section">
+      <div class="section-col-label">
+        <span class="section-label">ABOUT</span>
+      </div>
+      <div class="section-col-body">
+        <p class="lead-text">
+          Joel Cuba is an architectural designer exploring housing, civic infrastructure, and material craft across scales.
+        </p>
+        <p class="body-text">
+          Replace this paragraph with your education, studio background, research interests, and professional experience. Keep the tone concise and editorial so the work leads the page.
+        </p>
+      </div>
+    </section>
+
+    <!-- Press & Recognition -->
+    <section id="press" class="section split-section">
+      <div class="section-col-label">
+        <span class="section-label">PRESS &amp; AWARDS</span>
+      </div>
+      <div class="section-col-body">
+        <ul class="press-list">
+          <li class="press-item">
+            <div class="press-text">
+              <span class="press-year">2026</span>
+              <p>Publication or award recognition summary goes here—highlighting project name, collaborators, and distinction.</p>
+            </div>
+            <a href="#" class="press-link" target="_blank" rel="noopener">Open article ↗</a>
+          </li>
+          <li class="press-item">
+            <div class="press-text">
+              <span class="press-year">2025</span>
+              <p>Exhibition, studio review, or competition feature description goes here.</p>
+            </div>
+            <a href="#" class="press-link" target="_blank" rel="noopener">Open article ↗</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
   </main>
 
+  <!-- Minimalist Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="footer-brand">
+      <p class="brand">JOEL CUBA</p>
+      <p class="copyright">Copyright &copy; 2026 Joel Cuba</p>
+    </div>
+
+    <div class="footer-col">
+      <span class="footer-heading">Pages</span>
+      <a href="#top">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#press">Press</a>
+    </div>
+
+    <div class="footer-col">
+      <span class="footer-heading">Contact</span>
+      <a href="mailto:hello@example.com">Email</a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
