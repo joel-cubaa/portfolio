@@ -7,7 +7,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('theme');
+        const system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : system);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -21,14 +30,20 @@
       <a href="contact.html">Contact</a>
     </nav>
 
-    <div class="header-clock" title="Local Time" aria-label="Analog clock">
-      <svg id="minimal-clock" viewBox="0 0 100 100" role="img" aria-hidden="true">
-        <g id="clock-ticks"></g>
-        <line id="clock-hour" x1="50" y1="50" x2="50" y2="27" stroke="#eef1f4" stroke-width="2.2" stroke-linecap="round" />
-        <line id="clock-minute" x1="50" y1="50" x2="50" y2="17" stroke="#eef1f4" stroke-width="1.6" stroke-linecap="round" />
-        <line id="clock-second" x1="50" y1="50" x2="50" y2="13" stroke="#c6cfd7" stroke-width="1" stroke-linecap="round" />
-        <circle class="clock-pivot" cx="50" cy="50" r="2.1" fill="#eef1f4" />
-      </svg>
+    <div class="header-utilities">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" aria-pressed="false">
+        Light
+      </button>
+
+      <div class="header-clock" title="Local Time" aria-label="Analog clock">
+        <svg id="minimal-clock" viewBox="0 0 100 100" role="img" aria-hidden="true">
+          <g id="clock-ticks"></g>
+          <line id="clock-hour" x1="50" y1="50" x2="50" y2="27" stroke="#eef1f4" stroke-width="1.9" stroke-linecap="round" />
+          <line id="clock-minute" x1="50" y1="50" x2="50" y2="17" stroke="#a6b0ba" stroke-width="1.5" stroke-linecap="round" />
+          <line id="clock-second" x1="50" y1="50" x2="50" y2="13" stroke="#3b9ab2" stroke-width="1.15" stroke-linecap="round" />
+          <circle class="clock-pivot" cx="50" cy="50" r="2.1" fill="#3b9ab2" />
+        </svg>
+      </div>
     </div>
   </header>
 
@@ -114,7 +129,54 @@
               <td class="cell-year" data-label="Year">2022</td>
               <td data-label="Advisor">Vanessa Marin</td>
             </tr>
-        </tr>
+            <tr>
+              <td class="cell-primary" data-label="Title">
+                <a href="#">Holding Light</a>
+              </td>
+              <td data-label="Location">&mdash;</td>
+              <td class="cell-year" data-label="Year">2022</td>
+              <td data-label="Advisor">Vanessa Marin</td>
+            </tr>
+            <tr>
+              <td class="cell-primary" data-label="Title">
+                <a href="#">Act III: Revenge</a>
+              </td>
+              <td data-label="Location">&mdash;</td>
+              <td class="cell-year" data-label="Year">2021</td>
+              <td data-label="Advisor">Alexander Straughn</td>
+            </tr>
+            <tr>
+              <td class="cell-primary" data-label="Title">
+                <a href="#">Eucharistic Still Life</a>
+              </td>
+              <td data-label="Location">&mdash;</td>
+              <td class="cell-year" data-label="Year">2021</td>
+              <td data-label="Advisor">Alexander Straughn</td>
+            </tr>
+            <tr>
+              <td class="cell-primary" data-label="Title">
+                <a href="#">Axis</a>
+              </td>
+              <td data-label="Location">&mdash;</td>
+              <td class="cell-year" data-label="Year">2021</td>
+              <td data-label="Advisor">Jennifer M. Princivil</td>
+            </tr>
+            <tr>
+              <td class="cell-primary" data-label="Title">
+                <a href="#">Interlock</a>
+              </td>
+              <td data-label="Location">&mdash;</td>
+              <td class="cell-year" data-label="Year">2021</td>
+              <td data-label="Advisor">Jennifer M. Princivil</td>
+            </tr>
+            <tr>
+              <td class="cell-primary" data-label="Title">
+                <a href="#">Room + Garden</a>
+              </td>
+              <td data-label="Location">&mdash;</td>
+              <td class="cell-year" data-label="Year">2020</td>
+              <td data-label="Advisor">Donald Watters</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -144,6 +206,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
