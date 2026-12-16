@@ -1,18 +1,57 @@
 /* =========================================
-   Palette & Typography
+   Palette & Typography (Dark Default + Light Mode)
    ========================================= */
 :root {
+  color-scheme: dark;
   --bg: #191d21;
   --bg-elevated: #20252b;
   --bg-input: #14181c;
+  --bg-input-focus: #171c21;
+  --header-bg: rgba(25, 29, 33, 0.86);
+  --row-hover: rgba(238, 241, 244, 0.03);
+  --lightbox-bg: rgba(18, 21, 25, 0.96);
+  --lightbox-media-bg: #121519;
+
   --text-primary: #eef1f4;
   --text-secondary: #98a2ac;
   --text-muted: #5d6771;
   --border: rgba(238, 241, 244, 0.1);
   --border-strong: rgba(238, 241, 244, 0.24);
   --accent: #3b9ab2;
+
+  --clock-hour: #eef1f4;
+  --clock-minute: #a6b0ba;
+  --clock-tick-cardinal: #eef1f4;
+  --clock-tick-hour: #c6cfd7;
+  --clock-tick-dot: #525c66;
+
   --header-height: 68px;
   --max-width: 1360px;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7f8;
+  --bg-elevated: #ebeff2;
+  --bg-input: #ffffff;
+  --bg-input-focus: #ffffff;
+  --header-bg: rgba(246, 247, 248, 0.88);
+  --row-hover: rgba(20, 24, 28, 0.035);
+  --lightbox-bg: rgba(246, 247, 248, 0.97);
+  --lightbox-media-bg: #e4e8ec;
+
+  --text-primary: #14181c;
+  --text-secondary: #525c66;
+  --text-muted: #7c8792;
+  --border: rgba(20, 24, 28, 0.12);
+  --border-strong: rgba(20, 24, 28, 0.28);
+  --accent: #2a7d93;
+
+  --clock-hour: #14181c;
+  --clock-minute: #525c66;
+  --clock-tick-cardinal: #14181c;
+  --clock-tick-hour: #6c7782;
+  --clock-tick-dot: #b4bdc6;
 }
 
 *, *::before, *::after {
@@ -29,6 +68,7 @@ html {
   font-weight: 300;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 body.no-scroll {
@@ -49,7 +89,7 @@ img {
 }
 
 /* =========================================
-   Fixed Header + Minimalist Corner Clock
+   Fixed Header + Theme Toggle + Minimalist Corner Clock
    ========================================= */
 .site-header {
   position: fixed;
@@ -62,10 +102,11 @@ img {
   grid-template-columns: 1fr auto auto;
   align-items: center;
   gap: 2rem;
-  background: rgba(25, 29, 33, 0.86);
+  background: var(--header-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   z-index: 100;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .brand {
@@ -88,6 +129,35 @@ img {
   color: var(--text-primary);
 }
 
+.header-utilities {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  appearance: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 0.3rem 0.72rem;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
 .header-clock {
   width: 44px;
   height: 44px;
@@ -100,17 +170,30 @@ img {
 #minimal-clock {
   width: 100%;
   height: 100%;
+  display: block;
   overflow: visible;
 }
 
+.clock-tick-cardinal {
+  stroke: var(--clock-tick-cardinal);
+}
+
+.clock-tick-hour {
+  stroke: var(--clock-tick-hour);
+}
+
+.clock-tick-dot {
+  fill: var(--clock-tick-dot);
+}
+
 #clock-hour {
-  stroke: #eef1f4;
+  stroke: var(--clock-hour);
   stroke-width: 1.9;
   stroke-linecap: round;
 }
 
 #clock-minute {
-  stroke: #a6b0ba;
+  stroke: var(--clock-minute);
   stroke-width: 1.5;
   stroke-linecap: round;
 }
@@ -126,7 +209,7 @@ img {
 }
 
 /* =========================================
-   Hero Slideshow
+   Hero Slideshow (Always Dark-Surface Legible)
    ========================================= */
 .hero {
   position: relative;
@@ -138,6 +221,7 @@ img {
   justify-content: flex-end;
   border-bottom: 1px solid var(--border);
   overflow: hidden;
+  color: #eef1f4;
 }
 
 .hero-slides {
@@ -188,7 +272,7 @@ img {
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: #3b9ab2;
   margin-bottom: 0.75rem;
 }
 
@@ -199,11 +283,12 @@ img {
   letter-spacing: -0.02em;
   line-height: 1.12;
   margin-bottom: 0.75rem;
+  color: #eef1f4;
 }
 
 .slide-caption p {
   font-size: 0.95rem;
-  color: var(--text-secondary);
+  color: #b4bec7;
 }
 
 .hero-controls {
@@ -216,8 +301,8 @@ img {
   padding: 1.25rem clamp(1.25rem, 4vw, 3rem);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
-  color: var(--text-secondary);
-  border-top: 1px solid var(--border);
+  color: #b4bec7;
+  border-top: 1px solid rgba(238, 241, 244, 0.12);
   background: rgba(25, 29, 33, 0.55);
 }
 
@@ -230,25 +315,25 @@ img {
 }
 
 .divider {
-  color: var(--text-muted);
+  color: #7c8792;
 }
 
 .hero-progress-track {
   height: 1px;
-  background: var(--border);
+  background: rgba(238, 241, 244, 0.18);
   overflow: hidden;
 }
 
 .hero-progress-bar {
   width: 0%;
   height: 100%;
-  background: var(--text-primary);
+  background: #eef1f4;
 }
 
 .hero-arrows button {
   background: none;
   border: none;
-  color: var(--text-secondary);
+  color: #b4bec7;
   font-family: inherit;
   font-size: 0.95rem;
   cursor: pointer;
@@ -256,7 +341,7 @@ img {
 }
 
 .hero-arrows button:hover {
-  color: var(--text-primary);
+  color: #eef1f4;
 }
 
 /* =========================================
@@ -500,7 +585,7 @@ img {
 .gallery-cover-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(25, 29, 33, 0.35);
+  background: rgba(25, 29, 33, 0.45);
   opacity: 0;
   transition: opacity 0.25s ease;
   display: flex;
@@ -510,7 +595,7 @@ img {
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-primary);
+  color: #eef1f4;
 }
 
 .gallery-tile:hover .gallery-cover-overlay,
@@ -702,7 +787,7 @@ img {
 .form-field textarea:focus {
   outline: none;
   border-color: var(--accent);
-  background-color: #171c21;
+  background-color: var(--bg-input-focus);
 }
 
 .form-actions {
@@ -812,7 +897,7 @@ img {
 }
 
 .archive-table tbody tr:hover {
-  background-color: rgba(238, 241, 244, 0.03);
+  background-color: var(--row-hover);
 }
 
 .editorial-table tbody td {
@@ -892,7 +977,7 @@ img {
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: rgba(18, 21, 25, 0.96);
+  background: var(--lightbox-bg);
   backdrop-filter: blur(10px);
   display: flex;
   flex-direction: column;
@@ -998,7 +1083,7 @@ img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  background: #121519;
+  background: var(--lightbox-media-bg);
 }
 
 .lightbox-caption {
@@ -1074,13 +1159,22 @@ img {
 
 @media (max-width: 768px) {
   .site-header {
-    gap: 0.85rem;
+    gap: 0.75rem;
   }
 
   .site-nav {
     gap: 0.85rem;
     font-size: 0.74rem;
     overflow-x: auto;
+  }
+
+  .header-utilities {
+    gap: 0.5rem;
+  }
+
+  .theme-toggle {
+    padding: 0.24rem 0.55rem;
+    font-size: 0.62rem;
   }
 
   .header-clock {
