@@ -1,76 +1,492 @@
-/* 1. RESET: Removes default browser spacing */
-* {
+/* =========================================
+   Palette & Typography
+   Matches the dark slate of the reference clock.
+   ========================================= */
+:root {
+  --bg: #191d21;
+  --bg-elevated: #20252b;
+  --text-primary: #eef1f4;
+  --text-secondary: #98a2ac;
+  --text-muted: #5d6771;
+  --border: rgba(238, 241, 244, 0.1);
+  --accent: #3b9ab2; /* Cyan/teal second hand accent */
+  --header-height: 68px;
+  --max-width: 1360px;
+}
+
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* 2. BASE STYLES: Clean, minimalist typography */
-body {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  background-color: #fafafa;
-  color: #111;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300;
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* 3. HEADER: Center the title and give it breathing room */
-.site-header {
-  text-align: center;
-  padding: 4rem 2rem;
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 
-.site-header h1 {
-  font-size: 2rem;
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-}
-
-.site-header p {
-  font-size: 0.9rem;
-  color: #666;
-}
-
-/* 4. MASONRY GALLERY: The core layout */
-.portfolio-gallery {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 2rem 4rem 2rem;
-  
-  /* Creates 3 columns that images will flow into */
-  column-count: 3;
-  column-gap: 2rem;
-}
-
-/* 5. IMAGE BLOCKS: Keeps images from breaking across columns */
-.gallery-item {
-  break-inside: avoid; /* Prevents an image from being split in half */
-  margin-bottom: 2rem; /* Spacing below each image */
-  position: relative;
-}
-
-.gallery-item img {
-  width: 100%; /* Makes image fill the column width */
-  height: auto; /* Maintains aspect ratio */
+img {
   display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-/* Optional: Minimalist caption that appears under the image */
-.caption {
+/* =========================================
+   Fixed Header + Minimalist Corner Clock
+   ========================================= */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 2rem;
+  background: rgba(25, 29, 33, 0.84);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+.brand {
   font-size: 0.8rem;
-  color: #777;
-  margin-top: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-/* 6. RESPONSIVENESS: Shrinks columns on smaller screens */
-@media (max-width: 900px) {
-  .portfolio-gallery {
-    column-count: 2;
+.site-nav {
+  display: flex;
+  gap: 1.75rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.site-nav a:hover {
+  color: var(--text-primary);
+}
+
+/* Small Borderless Analog Clock */
+.header-clock {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#minimal-clock {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#clock-hour {
+  stroke: #eef1f4;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+#clock-minute {
+  stroke: #a6b0ba;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+#clock-second {
+  stroke: var(--accent);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+}
+
+.clock-pivot {
+  fill: var(--accent);
+}
+
+/* =========================================
+   Hero Slideshow
+   ========================================= */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 540px;
+  padding-top: var(--header-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.hero-slides {
+  position: absolute;
+  inset: 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background: var(--slide-bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+  display: flex;
+  align-items: flex-end;
+}
+
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(25, 29, 33, 0.9) 0%, rgba(25, 29, 33, 0.15) 55%, rgba(25, 29, 33, 0.35) 100%);
+  pointer-events: none;
+}
+
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.slide-caption {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  padding: 0 clamp(1.25rem, 4vw, 3rem) 6rem;
+}
+
+.caption-meta {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.slide-caption h1,
+.slide-caption h2 {
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin-bottom: 0.75rem;
+}
+
+.slide-caption p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.hero-controls {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem clamp(1.25rem, 4vw, 3rem);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+  background: rgba(25, 29, 33, 0.55);
+}
+
+.hero-status,
+.hero-arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.divider {
+  color: var(--text-muted);
+}
+
+.hero-progress-track {
+  height: 1px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.hero-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: var(--text-primary);
+}
+
+.hero-arrows button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0.15rem 0.35rem;
+}
+
+.hero-arrows button:hover {
+  color: var(--text-primary);
+}
+
+/* =========================================
+   Shared Section Layout
+   ========================================= */
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(4rem, 8vw, 6.5rem) clamp(1.25rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* =========================================
+   Projects Grid & Filters
+   ========================================= */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.filter-btn {
+  background: none;
+  border: none;
+  padding: 0 0 0.25rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.is-active {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+}
+
+.project-card {
+  cursor: pointer;
+}
+
+.project-card.is-hidden {
+  display: none;
+}
+
+.project-thumb {
+  aspect-ratio: 4 / 3;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+}
+
+.project-thumb img {
+  transition: transform 0.55s ease;
+}
+
+.project-card:hover .project-thumb img {
+  transform: scale(1.03);
+}
+
+.placeholder-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.project-info h3 {
+  font-size: 1rem;
+  font-weight: 400;
+  margin-bottom: 0.2rem;
+}
+
+.project-info p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* =========================================
+   Split Editorial Sections (About / Press)
+   ========================================= */
+.split-section {
+  display: grid;
+  grid-template-columns: minmax(140px, 240px) 1fr;
+  gap: 2rem;
+}
+
+.lead-text {
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 300;
+  line-height: 1.45;
+  margin-bottom: 1.25rem;
+  max-width: 68ch;
+}
+
+.body-text {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 68ch;
+}
+
+.press-list {
+  list-style: none;
+}
+
+.press-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.press-item:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.press-text {
+  display: flex;
+  gap: 1.5rem;
+  align-items: baseline;
+}
+
+.press-year {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.press-text p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 64ch;
+}
+
+.press-link {
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.press-link:hover {
+  color: var(--accent);
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+.site-footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3.5rem clamp(1.25rem, 4vw, 3rem) 4rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+  font-size: 0.82rem;
+}
+
+.copyright {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.footer-heading {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.footer-col a {
+  color: var(--text-secondary);
+}
+
+.footer-col a:hover {
+  color: var(--text-primary);
+}
+
+/* =========================================
+   Responsive
+   ========================================= */
+@media (max-width: 768px) {
+  .site-header {
+    gap: 1rem;
   }
-}
 
-@media (max-width: 600px) {
-  .portfolio-gallery {
-    column-count: 1; /* Stacks images in a single column on phones */
-    padding: 0 1rem 2rem 1rem;
+  .site-nav {
+    gap: 1rem;
+    font-size: 0.76rem;
+  }
+
+  .header-clock {
+    width: 38px;
+    height: 38px;
+  }
+
+  .project-grid,
+  .split-section,
+  .site-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .press-item,
+  .press-text {
+    flex-direction: column;
+    gap: 0.4rem;
   }
 }
