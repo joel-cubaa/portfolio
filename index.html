@@ -7,11 +7,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('theme');
+        const system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : system);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
-  <!-- Fixed Navigation + Minimalist Corner Clock -->
+  <!-- Fixed Navigation + Theme Toggle + Minimalist Corner Clock -->
   <header class="site-header">
     <a href="#top" class="brand">JOEL CUBA</a>
 
@@ -22,14 +31,20 @@
       <a href="contact.html">Contact</a>
     </nav>
 
-    <div class="header-clock" title="Local Time" aria-label="Analog clock">
-      <svg id="minimal-clock" viewBox="0 0 100 100" role="img" aria-hidden="true">
-        <g id="clock-ticks"></g>
-        <line id="clock-hour" x1="50" y1="50" x2="50" y2="27" stroke="#eef1f4" stroke-width="2.2" stroke-linecap="round" />
-        <line id="clock-minute" x1="50" y1="50" x2="50" y2="17" stroke="#eef1f4" stroke-width="1.6" stroke-linecap="round" />
-        <line id="clock-second" x1="50" y1="50" x2="50" y2="13" stroke="#c6cfd7" stroke-width="1" stroke-linecap="round" />
-        <circle class="clock-pivot" cx="50" cy="50" r="2.1" fill="#eef1f4" />
-      </svg>
+    <div class="header-utilities">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" aria-pressed="false">
+        Light
+      </button>
+
+      <div class="header-clock" title="Local Time" aria-label="Analog clock">
+        <svg id="minimal-clock" viewBox="0 0 100 100" role="img" aria-hidden="true">
+          <g id="clock-ticks"></g>
+          <line id="clock-hour" x1="50" y1="50" x2="50" y2="27" stroke="#eef1f4" stroke-width="1.9" stroke-linecap="round" />
+          <line id="clock-minute" x1="50" y1="50" x2="50" y2="17" stroke="#a6b0ba" stroke-width="1.5" stroke-linecap="round" />
+          <line id="clock-second" x1="50" y1="50" x2="50" y2="13" stroke="#3b9ab2" stroke-width="1.15" stroke-linecap="round" />
+          <circle class="clock-pivot" cx="50" cy="50" r="2.1" fill="#3b9ab2" />
+        </svg>
+      </div>
     </div>
   </header>
 
@@ -69,42 +84,4 @@
       <div class="hero-controls">
         <div class="hero-status">
           <span id="slide-percent">0%</span>
-          <span class="divider">·</span>
-          <span id="slide-counter">Slide 1 of 3</span>
-        </div>
-        <div class="hero-progress-track">
-          <div id="hero-progress-bar" class="hero-progress-bar"></div>
-        </div>
-        <div class="hero-arrows">
-          <button type="button" id="prev-slide" aria-label="Previous slide">&lt;</button>
-          <span class="divider">·</span>
-          <button type="button" id="next-slide" aria-label="Next slide">&gt;</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selected Projects Grid -->
-    <section id="projects" class="section">
-      <div class="section-header">
-        <span class="section-label">SELECTED PROJECTS</span>
-        <div class="filter-bar" role="tablist" aria-label="Filter projects">
-          <button type="button" class="filter-btn is-active" data-filter="all">All</button>
-          <button type="button" class="filter-btn" data-filter="housing">Housing</button>
-          <button type="button" class="filter-btn" data-filter="urban">Urban Design</button>
-          <button type="button" class="filter-btn" data-filter="reuse">Adaptive Reuse</button>
-        </div>
-      </div>
-
-      <div class="project-grid">
-        <article class="project-card" data-category="housing">
-          <div class="project-thumb">
-            <!-- <img src="assets/thumb-01.jpg" alt="Project Title 01"> -->
-            <span class="placeholder-tag">4 : 3 RENDER</span>
-          </div>
-          <div class="project-info">
-            <h3>Project Title One</h3>
-            <p>Housing · Location · 2026</p>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="reuse">
+          <span
