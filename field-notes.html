@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Field Notes — Joel Cuba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="brand">JOEL CUBA</a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="projects.html" target="_blank" rel="noopener">Projects</a>
+      <a href="about.html" target="_blank" rel="noopener">About</a>
+      <a href="field-notes.html" class="is-active">Field Notes</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-clock" title="Local Time" aria-label="Analog clock">
+      <svg id="minimal-clock" viewBox="0 0 100 100" role="img" aria-hidden="true">
+        <g id="clock-ticks"></g>
+        <line id="clock-hour" x1="50" y1="50" x2="50" y2="27" />
+        <line id="clock-minute" x1="50" y1="50" x2="50" y2="17" />
+        <line id="clock-second" x1="50" y1="50" x2="50" y2="13" />
+        <circle class="clock-pivot" cx="50" cy="50" r="2.1" />
+      </svg>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <section class="section">
+      <div class="section-header field-notes-top">
+        <div>
+          <span class="section-label">FIELD NOTES</span>
+          <h1 class="section-subheading">Photography &amp; Motion</h1>
+          <p class="body-text field-notes-desc">
+            Travel photographs, light studies, and architectural short films documented across film, digital cameras, and video.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter field notes">
+          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-fn-tab="all">All</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-fn-tab="galleries">Galleries</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-fn-tab="motion">Motion / Film</button>
+        </div>
+      </div>
+
+      <!-- Galleries Panel -->
+      <div class="fn-panel" data-fn-panel="galleries">
+        <div class="fn-subbar">
+          <span class="fn-sublabel">PHOTOGRAPHY SERIES</span>
+          <span class="fn-subhint">Select any series to view frames</span>
+        </div>
+        <!-- Populated from FIELD_NOTES_GALLERIES in script.js -->
+        <div id="galleries" class="gallery-index-grid" aria-label="Photography galleries"></div>
+      </div>
+
+      <!-- Motion / Film Panel -->
+      <div class="fn-panel" data-fn-panel="motion">
+        <div class="fn-subbar">
+          <span class="fn-sublabel">MOTION / FILM</span>
+          <a href="https://www.youtube.com/@jmcuba1" target="_blank" rel="noopener" class="channel-link">
+            youtube.com/@jmcuba1 ↗
+          </a>
+        </div>
+
+        <div class="video-grid">
+          <!-- Soft City (Vimeo Embed) -->
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe
+                src="https://player.vimeo.com/video/1252053487?autopause=0&amp;player_id=0&amp;app_id=58479&amp;muted=1&amp;color=3b9ab2&amp;title=0&amp;byline=0&amp;portrait=0"
+                frameborder="0"
+                loading="lazy"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                title="Soft City - Final"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-info">
+              <h3>Soft City</h3>
+              <p>Short Film (6 min) · 2026 · Shopping Mall Study</p>
+            </div>
+          </article>
+
+          <!-- YouTube Architectural Travel Clip Placeholder -->
+          <article class="video-card">
+            <div class="video-frame">
+              <!--
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/VIDEO_ID_1"
+                title="Architectural Travel Clip 01"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+              -->
+              <a href="https://www.youtube.com/@jmcuba1" target="_blank" rel="noopener" class="video-placeholder">
+                <span class="placeholder-tag">16 : 9 YOUTUBE EMBED</span>
+                <span class="placeholder-sub">Watch on @jmcuba1 ↗</span>
+              </a>
+            </div>
+            <div class="video-info">
+              <h3>Location / Film Title</h3>
+              <p>City, Country · Year · Camera / Lens</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Series Lightbox Viewer -->
+  <div id="gallery-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-series-title" hidden>
+    <div class="lightbox-bar">
+      <div class="lightbox-title-group">
+        <span id="lightbox-counter" class="lightbox-counter">1 / 3</span>
+        <h2 id="lightbox-series-title">Series Title</h2>
+      </div>
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close gallery">Close ✕</button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" id="lightbox-prev" class="lightbox-nav" aria-label="Previous photo">&lt;</button>
+
+      <figure class="lightbox-figure">
+        <div id="lightbox-media" class="lightbox-media"></div>
+        <figcaption class="lightbox-caption">
+          <p id="lightbox-note" class="lightbox-note"></p>
+          <span id="lightbox-gear" class="lightbox-gear"></span>
+        </figcaption>
+      </figure>
+
+      <button type="button" id="lightbox-next" class="lightbox-nav" aria-label="Next photo">&gt;</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <p class="brand">JOEL CUBA</p>
+      <p class="copyright">Copyright &copy; 2026 Joel Cuba</p>
+    </div>
+
+    <div class="footer-col">
+      <span class="footer-heading">Pages</span>
+      <a href="index.html">Home</a>
+      <a href="projects.html" target="_blank" rel="noopener">Projects</a>
+      <a href="about.html" target="_blank" rel="noopener">About</a>
+      <a href="field-notes.html">Field Notes</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="footer-col">
+      <span class="footer-heading">Contact</span>
+      <a href="mailto:hello@example.com">Email</a>
+      <a href="https://www.linkedin.com/in/joelcuba" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/@jmcuba1" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
