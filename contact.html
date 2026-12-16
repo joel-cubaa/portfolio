@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Joel Cuba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="brand">JOEL CUBA</a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="projects.html" target="_blank" rel="noopener">Projects</a>
+      <a href="about.html" target="_blank" rel="noopener">About</a>
+      <a href="field-notes.html">Field Notes</a>
+      <a href="contact.html" class="is-active">Contact</a>
+    </nav>
+
+    <div class="header-clock" title="Local Time" aria-label="Analog clock">
+      <svg id="minimal-clock" viewBox="0 0 100 100" role="img" aria-hidden="true">
+        <g id="clock-ticks"></g>
+        <line id="clock-hour" x1="50" y1="50" x2="50" y2="27" />
+        <line id="clock-minute" x1="50" y1="50" x2="50" y2="17" />
+        <line id="clock-second" x1="50" y1="50" x2="50" y2="13" />
+        <circle class="clock-pivot" cx="50" cy="50" r="2.1" />
+      </svg>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <section class="section split-section">
+      <div class="section-col-label">
+        <span class="section-label">CONTACT</span>
+        <div class="contact-direct">
+          <p class="contact-direct-note">Direct</p>
+          <a href="mailto:hello@example.com">hello@example.com</a>
+          <a href="https://www.linkedin.com/in/joelcuba" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://www.youtube.com/@jmcuba1" target="_blank" rel="noopener">YouTube ↗</a>
+        </div>
+      </div>
+
+      <div class="section-col-body">
+        <h1 class="lead-text">I would love to hear from you.</h1>
+        <p class="body-text contact-intro">
+          If you have a question about my work, want to discuss a collaboration, or just want to reach out, please feel free to fill out the form below.
+        </p>
+
+        <form id="contact-form" class="contact-form" data-fallback-email="hello@example.com">
+          <fieldset class="form-fieldset">
+            <legend class="form-label">Name <span class="required-tag">(required)</span></legend>
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="first-name" class="sub-label">First Name</label>
+                <input type="text" id="first-name" name="first_name" autocomplete="given-name" required>
+              </div>
+              <div class="form-field">
+                <label for="last-name" class="sub-label">Last Name</label>
+                <input type="text" id="last-name" name="last_name" autocomplete="family-name" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-field">
+            <label for="email" class="form-label">Email Address <span class="required-tag">(required)</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+
+          <div class="form-field">
+            <label for="subject" class="form-label">Subject</label>
+            <input type="text" id="subject" name="subject">
+          </div>
+
+          <div class="form-field">
+            <label for="message" class="form-label">Message <span class="required-tag">(required)</span></label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-submit">Submit</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <p class="brand">JOEL CUBA</p>
+      <p class="copyright">Copyright &copy; 2026 Joel Cuba</p>
+    </div>
+
+    <div class="footer-col">
+      <span class="footer-heading">Pages</span>
+      <a href="index.html">Home</a>
+      <a href="projects.html" target="_blank" rel="noopener">Projects</a>
+      <a href="about.html" target="_blank" rel="noopener">About</a>
+      <a href="field-notes.html">Field Notes</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="footer-col">
+      <span class="footer-heading">Contact</span>
+      <a href="mailto:hello@example.com">Email</a>
+      <a href="https://www.linkedin.com/in/joelcuba" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/@jmcuba1" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
